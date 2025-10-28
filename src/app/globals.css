@@ -3,11 +3,17 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --moose-primary: #CC0000;
+  --moose-secondary: #003366;
+  --moose-accent: #FFD700;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-moose-primary: var(--moose-primary);
+  --color-moose-secondary: var(--moose-secondary);
+  --color-moose-accent: var(--moose-accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -23,4 +29,76 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* FullCalendar brand color customization */
+.fc {
+  --fc-button-bg-color: var(--moose-primary);
+  --fc-button-border-color: var(--moose-primary);
+  --fc-button-hover-bg-color: #AA0000;
+  --fc-button-hover-border-color: #AA0000;
+  --fc-button-active-bg-color: #880000;
+  --fc-button-active-border-color: #880000;
+  --fc-today-bg-color: rgba(204, 0, 0, 0.1);
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background-color: var(--moose-secondary);
+  border-color: var(--moose-secondary);
+}
+
+.fc .fc-button-primary:focus {
+  box-shadow: 0 0 0 0.2rem rgba(204, 0, 0, 0.25);
+}
+
+.fc-event {
+  cursor: pointer;
+}
+
+.fc-event:hover {
+  opacity: 0.85;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .fc .fc-toolbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .fc .fc-toolbar-chunk {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .fc .fc-toolbar-title {
+    font-size: 1.25rem;
+  }
+
+  .fc .fc-button {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .fc-header-toolbar {
+    margin-bottom: 1rem !important;
+  }
+}
+
+/* Modal animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
 }
