@@ -195,7 +195,7 @@ npm run test:e2e       # E2E tests only
 Create `.env.local` with these variables:
 
 ```env
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/database
+MONGODB_URI=mongodb+srv://<YOUR_USERNAME>:<YOUR_PASSWORD>@<cluster-name>.mongodb.net/<database-name>
 NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=<generate-with-openssl-rand-base64-32>
 ```

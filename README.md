@@ -318,7 +318,7 @@ NEXTAUTH_URL=http://localhost:3000
 
 **Production**
 ```env
-MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/moose-lodge-calendar
+MONGODB_URI=mongodb+srv://<YOUR_USERNAME>:<YOUR_PASSWORD>@<cluster-name>.mongodb.net/moose-lodge-calendar
 NEXTAUTH_URL=https://calendar.mooselodge620.org
 ```
 

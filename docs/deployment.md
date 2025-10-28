@@ -66,10 +66,10 @@ Before deploying, ensure you have:
 3. Choose "Connect your application"
 4. Select "Node.js" driver and version "4.1 or later"
 5. Copy the connection string
-   - Format: `mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority`
+   - Format: `mongodb+srv://<username>:<password>@<cluster-name>.mongodb.net/?retryWrites=true&w=majority`
 6. Replace `<password>` with your database user password
 7. Add your database name after the `/`:
-   - Example: `mongodb+srv://user:pass@cluster0.xxxxx.mongodb.net/moose-lodge-calendar?retryWrites=true&w=majority`
+   - Example: `mongodb+srv://<YOUR_USERNAME>:<YOUR_PASSWORD>@cluster0.xxxxx.mongodb.net/moose-lodge-calendar?retryWrites=true&w=majority`
 
 ## Vercel Setup
 
