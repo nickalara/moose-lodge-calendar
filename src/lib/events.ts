@@ -148,17 +148,20 @@ export function validateDateRange(start: string, end: string): boolean {
 
 /**
  * Format an event for API response
+ * Converts model format (date) to frontend format (startDate/endDate)
  */
-export function formatEventResponse(event: any): IEvent {
+export function formatEventResponse(event: any): any {
   return {
     _id: event._id?.toString(),
     title: event.title,
-    description: event.description,
-    date: event.date,
+    description: event.description || '',
+    startDate: event.date,
+    endDate: event.date,
     startTime: event.startTime,
     endTime: event.endTime,
     eventType: event.eventType,
-    location: event.location,
+    location: event.location || '9901 Bixby Ave, Garden Grove, CA 92841',
+    isPublic: true,
     recurrence: event.recurrence,
     seriesId: event.seriesId,
     createdAt: event.createdAt,

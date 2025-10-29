@@ -7,11 +7,13 @@ export interface Event {
   startTime: string;
   endTime: string;
   location?: string;
-  eventType: 'meeting' | 'social' | 'fundraiser' | 'community' | 'other';
-  isPublic: boolean;
+  eventType: 'general' | 'bingo' | 'meeting' | 'social' | 'fundraiser' | 'sports' | 'other';
+  isPublic?: boolean;
   createdBy?: string;
   createdAt?: string;
   updatedAt?: string;
+  recurrence?: any;
+  seriesId?: string;
 }
 
 export interface CalendarEvent {

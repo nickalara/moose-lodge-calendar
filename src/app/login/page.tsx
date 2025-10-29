@@ -116,7 +116,7 @@ export default function LoginPage() {
 
           <div className="text-center text-sm text-gray-600">
             <p>Default credentials:</p>
-            <p className="font-mono">admin / password</p>
+            <p className="font-mono">admin / 1234</p>
           </div>
         </form>
       </div>

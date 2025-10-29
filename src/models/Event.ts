@@ -169,7 +169,12 @@ eventSchema.index({ seriesId: 1 });
 eventSchema.index({ date: 1, startTime: 1 });
 
 // Prevent model recompilation during hot reloading in development
-const Event: Model<IEventDocument> =
-  mongoose.models.Event || mongoose.model<IEventDocument>('Event', eventSchema);
+let Event: Model<IEventDocument>;
+
+try {
+  Event = mongoose.model<IEventDocument>('Event');
+} catch {
+  Event = mongoose.model<IEventDocument>('Event', eventSchema);
+}
 
 export default Event;

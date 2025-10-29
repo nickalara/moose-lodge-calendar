@@ -35,13 +35,7 @@ export async function GET(request: NextRequest) {
     const events = await Event.find(query).sort({ date: 1, startTime: 1 }).lean();
     const formattedEvents = events.map(formatEventResponse);
 
-    return NextResponse.json<EventResponse>(
-      {
-        success: true,
-        events: formattedEvents,
-      },
-      { status: 200 }
-    );
+    return NextResponse.json(formattedEvents, { status: 200 });
   } catch (error) {
     console.error('Error fetching events:', error);
     return NextResponse.json<EventResponse>(
